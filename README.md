@@ -2,37 +2,31 @@
 
 **Every Arrival. Every Time.**
 
-Truck-driver check-in for yards. Drivers sign in; receivers get a phone buzz — especially for **HOT** (urgent) items.
+Yard check-in + HOT part requests for drivers and employees.
 
-## How the always-on buzz works
+## Who uses it
 
-1. Receiver installs the free **ntfy** app (iOS or Android).
-2. In ntfy, subscribe to topic: `yardbell-joemugger87` (or your own topic set in the Dashboard).
-3. Driver opens Yard Bell → checks in → checks **HOT item** if urgent.
-4. Receiver phone gets a high-priority push and vibrates — even if Yard Bell is closed.
+- **Employees** — request a HOT part (part number, description, job it goes to). Receiver is alerted.
+- **Drivers** — check in; can mark HOT and link to an open part request.
+- **Receivers** — see the queue and get phone buzzes for HOT arrivals and new requests.
 
-## Live site
+## Always-on phone buzz (receiver)
 
-After GitHub Pages is on: https://joemugger87.github.io/yard-bell/
+1. Install free **ntfy** app (iOS / Android).
+2. Subscribe to topic: `yardbell-joemugger87`
+3. Allow sound + vibration.
+4. Optional: open Queue → **Send Test Buzz**.
 
-## Local use
+## HOT part request fields
 
-Open `index.html` or `YardBell.html` in a browser.
+- Part number (required)
+- Description (required)
+- Job this goes to (required)
+- Employee name (optional)
 
-## Receiver setup (one time)
+When the part arrives, driver links the check-in to that request, or marks HOT. Completing the arrival can mark the request filled.
 
-1. Install [ntfy](https://ntfy.sh/) (App Store / Play Store).
-2. Subscribe to: `yardbell-joemugger87`
-3. Allow notifications + sound/vibration for ntfy.
-4. Optional: open Yard Bell Dashboard → **Send Test Buzz**.
+## Open the app
 
-## Driver use
-
-1. Open Yard Bell Check-In.
-2. Name, company, signature.
-3. Check **HOT item** if the freight is urgent.
-4. Submit — receiver is alerted.
-
-## Status flow
-
-Waiting → Acknowledged → Receiving → Complete
+- Single file: download `YardBell.html` and open in Safari/Chrome
+- Or host this repo on GitHub Pages
