@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E2229">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Yard Bell App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">
+    <img src="logo.svg" alt="" width="40" height="40">
+    <div>
+      <h1>Yard Bell</h1>
+      <p class="tagline">Every Arrival. Every Time.</p>
+    </div>
+  </div>
+  <nav>
+    <button data-view="checkin" class="active">Check-In</button>
+    <button data-view="hot">Hot Parts</button>
+    <button data-view="dashboard">Queue</button>
+  </nav>
+</header>
+<main>
+  <section id="checkin-view" class="view active">
+    <div class="card">
+      <h2>Driver Check-In</h2>
+      <form id="checkinForm">
+        <label for="driverName">Driver Name</label>
+        <input type="text" id="driverName" required placeholder="Full name">
+        <label for="companyName">Company / Carrier</label>
+        <input type="text" id="companyName" required placeholder="Company name">
+        <div class="hot-row">
+          <input type="checkbox" id="hotItem">
+          <label for="hotItem">HOT delivery — alert receiver now</label>
+        </div>
+        <label for="linkedHot">Link to open hot request (optional)</label>
+        <select id="linkedHot"><option value="">— None / general hot —</option></select>
+        <label>Signature</label>
+        <div class="signature-container">
+          <canvas id="signatureCanvas"></canvas>
+          <div class="signature-controls">
+            <button type="button" id="clearSignature" class="btn btn-secondary btn-small">Clear Signature</button>
+          </div>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Complete Check-In</button>
+      </form>
+    </div>
+  </section>
+  <section id="confirmation-view" class="view">
+    <div class="card confirmation">
+      <h3>Check-In Confirmed</h3>
+      <div id="confirmDetails"></div>
+      <button id="newCheckinBtn" class="btn" style="margin-top:1.5rem;">New Check-In</button>
+      <button class="btn btn-secondary" style="margin-top:0.5rem;width:100%;" onclick="document.querySelector('nav button[data-view=dashboard]').click()">View Queue</button>
+    </div>
+  </section>
+  <section id="hot-view" class="view">
+    <div class="card">
+      <h2>Request HOT Part</h2>
+      <p class="meta" style="margin-bottom:1rem;">Employees enter urgent parts needed. Receiver is alerted immediately.</p>
+      <form id="hotRequestForm">
+        <label for="partNumber">Part Number *</label>
+        <input type="text" id="partNumber" required placeholder="e.g. PN-45821-A">
+        <label for="partDescription">Description *</label>
+        <input type="text" id="partDescription" required placeholder="What the part is">
+        <label for="jobName">Job this goes to *</label>
+        <input type="text" id="jobName" required placeholder="e.g. Bus 104 — brake job">
+        <label for="requestedBy">Your name</label>
+        <input type="text" id="requestedBy" placeholder="Employee name">
+        <button type="submit" class="btn" style="width:100%;">Submit HOT Request</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Open HOT List</h2>
+      <div id="hotList" class="queue-list"></div>
+    </div>
+  </section>
+  <section id="dashboard-view" class="view">
+    <div class="card">
+      <h2>Live Arrival Queue</h2>
+      <p class="meta" style="margin-bottom:0.75rem;">HOT arrivals and part requests buzz the receiver phone via ntfy.</p>
+      <button id="enableNotifs" class="btn btn-secondary btn-small" style="margin-bottom:0.5rem;">Enable On-Device Alerts</button>
+      <button id="testPush" class="btn btn-small" style="margin-bottom:1rem;">Send Test Buzz</button>
+      <div id="queueList" class="queue-list"></div>
+      <div class="settings-box">
+        <h3>Alert channel (ntfy topic)</h3>
+        <p class="meta">Receiver phone must subscribe to this topic in the free ntfy app.</p>
+        <input type="text" id="ntfyTopic" placeholder="yardbell-agadocktool">
+      </div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
