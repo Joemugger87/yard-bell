@@ -13,7 +13,7 @@ Yard check-in + HOT part requests for drivers and employees.
 ## Always-on phone buzz (receiver)
 
 1. Install free **ntfy** app (iOS / Android).
-2. Subscribe to topic: `yardbell-joemugger87`
+2. Subscribe to topic: `yardbell-agadocktool`
 3. Allow sound + vibration.
 4. Optional: open Queue → **Send Test Buzz**.
 
